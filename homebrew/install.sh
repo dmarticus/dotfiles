@@ -4,6 +4,11 @@
 #
 # This installs some of the common dependencies needed (or at least desired)
 # using Homebrew.
+#
+# Keep this in sync with the machine:
+#   brew leaves --installed-on-request   # formulae to list here
+#   brew list --cask                     # casks to list here
+#   brew tap                             # third-party taps
 
 # Check for Homebrew
 if test ! "$(which brew)"
@@ -36,7 +41,9 @@ EOF
     if [ -z "$cask" ]; then
       brew list "${app}" >/dev/null || brew install "${app}"
     else
-      brew list "${app}" --cask >/dev/null || brew install "${app}" --cask
+      # --adopt lets brew take over an app that was installed by hand into
+      # /Applications instead of failing with "already exists".
+      brew list "${app}" --cask >/dev/null || brew install "${app}" --cask --adopt
     fi
   fi
 
@@ -46,84 +53,137 @@ cat << EOF
 EOF
 }
 
-install 1password yes
-install alt-tab yes
-install atuin
-install bat
-install bottom
-install bruno yes
-install oven-sh/bun/bun
-install claude-code yes
-install cmake
-install composer
-install cowsay
-install defaultbrowser
-install direnv
-install dotenvx/brew/dotenvx
-install dust
-install elixir
-install eza
-install fd
-install flox yes
-install font-symbols-only-nerd-font yes
-install fortune
-install fzf
-install gh
-install git-delta
-install git-extras
-install go
-install google-chrome yes
-install google-drive yes
-install gum
-install helm
-install iterm2 yes
-install jq
-install k6
-install k9s
-install karabiner-elements yes
-install kubectx
-install lazygit
-install markdownlint-cli2
-install mergiraf
-install mise
-install mprocs
-install neovim
-install ngrok yes
-install oha
-install openssl
-install orbstack yes
-install procs
-install pulumi/tap/pulumi
-install raycast yes
-install readline
-install rectangle yes
-install ripgrep
-install ruff
-install secretive yes
-install slack yes
-install spotify yes
-install sqlite3
+# --- Shell + prompt ---
 install starship
-install stats yes
-install swiftformat
-install swiftlint
-install tailscale yes
-install uv
-install wget
-install xz
-install ykman
-install yq
-install zed yes
-install zlib
-install zoxide
 install zsh
 install zsh-autosuggestions
 install zsh-syntax-highlighting
+install atuin
+install direnv
+install zoxide
+install fzf
+install fortune
+install cowsay
+
+# --- CLI replacements / utilities ---
+install bat
+install bottom
+install dust
+install eza
+install fd
+install procs
+install ripgrep
+install jq
+install yq
+install gum
+install wget
+install dekit            # mprocs fork; `mprocs`-style process runner
+install posthog/tap/phrocs
+install defaultbrowser
+install duti
+install ffmpeg
+install poppler
+install yt-dlp
+
+# --- Git + GitHub ---
+install git
+install git-delta
+install git-extras
+install gh
+install lazygit
+install mergiraf
 gh extension install seachicken/gh-poi
 
-# Runtime versions (Python, Node, Ruby, Go, Rust, etc.) are managed by mise.
-# Configure per-project with `mise use python@3.13` etc., or globally with
-# `mise use -g python@3.13`. No bootstrap-time installs needed.
+# --- Editors ---
+install neovim
+install zed yes
+install visual-studio-code yes
+install cursor yes
+
+# --- Languages, runtimes, build deps ---
+# node is provided by Vite+ (vp), ruby by rbenv (cocoapods needs it), and
+# everything else per-project via mise (`mise use python@3.13` etc.).
+install mise
+install rbenv
+install go
+install elixir
+install uv
+install ruff
+install oven-sh/bun/bun
+install composer
+install cocoapods
+install cmake
+install automake
+install bison
+install libffi
+install openssl
+install readline
+install sqlite3
+install xz
+install zlib
+install swiftformat
+install swiftlint
+
+# --- Cloud, infra, k8s ---
+install awscli
+install cloudflared
+install helm
+install k9s
+install kubectx
+install pulumi/tap/pulumi
+install temporal
+install dotenvx/brew/dotenvx
+install k6
+install oha
+install ngrok yes
+install orbstack yes
+install flox yes
+install tailscale-app yes
+
+# --- AI / LLM tooling ---
+install claude-code yes
+install claude yes
+install chatgpt yes
+install ollama-app yes
+install llama.cpp
+install conductor yes
+install wispr-flow yes
+
+# --- Security ---
+install 1password yes
+install secretive yes
+install ykman
+
+# --- macOS apps + QoL ---
+install alt-tab yes
+install raycast yes
+install rectangle yes
+install stats yes
+install iterm2 yes
+install wezterm yes
+install google-chrome yes
+install google-drive yes
+install bruno yes
+install postpile yes
+install screen-studio yes
+install gifox yes
+install granola yes
+install todoist-app yes
+install font-symbols-only-nerd-font yes
+
+# --- Chat ---
+install slack yes
+install discord yes
+install signal yes
+install telegram yes
+install whatsapp yes
+install spotify yes
+
+# --- Docs / linting ---
+install markdownlint-cli2
+
+# Not available as casks, install by hand: Xcode (App Store), PostHog.app,
+# Talyn, Studio by Spotify Labs, Paper (the `paper` cask is a different app).
 
 brew cleanup
 rm -f -r /Library/Caches/Homebrew/*

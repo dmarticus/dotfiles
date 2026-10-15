@@ -24,3 +24,6 @@ if [ -S "$SECRETIVE_SOCK" ]; then
   export SSH_AUTH_SOCK="$SECRETIVE_SOCK"
 fi
 unset SECRETIVE_SOCK
+
+# Vite+ bin (https://viteplus.dev)
+. "$HOME/.config/vite-plus/env"

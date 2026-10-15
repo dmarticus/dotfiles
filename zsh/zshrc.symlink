@@ -23,8 +23,15 @@ export LDFLAGS="-L/opt/homebrew/opt/openssl/lib"
 
 # --- Language/tool managers ---
 
-# mise (manages Python, Node, Ruby, Go, Rust, etc.)
+# mise (per-project Python, Go, Rust, etc.)
 eval "$(mise activate zsh)"
+
+# rbenv (Ruby — cocoapods needs a managed ruby)
+eval "$(rbenv init - zsh)"
+
+# Vite+ (node/npm on PATH; sourced again here so `vp` completions register
+# after compinit — .zshenv only gets the PATH part)
+. "$HOME/.config/vite-plus/env"
 
 # pnpm
 export PNPM_HOME="$HOME/Library/pnpm"
@@ -52,10 +59,8 @@ if [ -d "$HOME/go/bin" ]; then
 export PATH="$HOME/go/bin:$PATH"
 fi
 
-# Dotfiles exports
-if [ -f "$HOME/.dotfiles/zsh/.bash_exports" ]; then
-. "$HOME/.dotfiles/zsh/.bash_exports"
-fi
+# PostHog ai-gateway sibling clone (read by posthog's bin/start-ai-gateway)
+export AI_GATEWAY_REPO="$HOME/github.com/PostHog/ai-gateway"
 
 # --- Shell utilities ---
 

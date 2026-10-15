@@ -49,7 +49,7 @@
 	autosquash = true
 
 [core]
-	editor = zed --wait
+	editor = vim
 [init]
 	defaultBranch = main
 [gpg]
@@ -57,3 +57,13 @@
 [gpg "ssh"]
 	program = /usr/bin/ssh-keygen
 	allowedSignersFile = ~/.dotfiles/git/allowed_signers
+[credential "https://github.com"]
+	helper = 
+	helper = !/opt/homebrew/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper = 
+	helper = !/opt/homebrew/bin/gh auth git-credential
+[user]
+	email = dylan@posthog.com
+[maintenance]
+	repo = /Users/dylan/github.com/PostHog/posthog

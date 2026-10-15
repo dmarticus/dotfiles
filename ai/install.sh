@@ -261,36 +261,18 @@ if [ "$INSTALL_SKILLS" = "true" ]; then
 fi
 
 # Define MCP servers as a list of entries
-# Format: "name|description|command"
+# Format: "name|description|args passed to `claude mcp add --scope user <name>`"
 MCP_SERVERS="
-posthog-db|PostHog database connection|$HOME/.local/bin/postgres-mcp --access-mode=restricted
-posthog-remote|PostHog hosted MCP (SQL over data warehouse)|npx -y mcp-remote@latest https://mcp.posthog.com/mcp?features=sql,data_warehouse --header \"Authorization:\${POSTHOG_MCP_AUTH_HEADER}\"
-memory|Persistent memory across sessions|npx -y @modelcontextprotocol/server-memory
-grafana|Grafana MCP server|$HOME/.dotfiles/bin/mcp-grafana-wrapper.sh
+posthog|PostHog hosted MCP|--transport http https://mcp.posthog.com/mcp
+paper|Paper design tool MCP|-- $HOME/.paper/bin/paper mcp
 "
-
-# Special environment variables for specific servers
-set_server_env() {
-    local server_name="$1"
-    case "$server_name" in
-        posthog-db)
-            echo "-e DATABASE_URI=postgresql://posthog:posthog@localhost:5432/posthog"
-            ;;
-        posthog-remote)
-            echo "-e POSTHOG_MCP_AUTH_HEADER=\"\${POSTHOG_MCP_AUTH_HEADER}\""
-            ;;
-        *)
-            echo ""
-            ;;
-    esac
-}
 
 # Install MCP servers
 if [ "$INSTALL_MCP" = "true" ]; then
     info "Installing MCP servers…"
 
     # Process each server definition
-    echo "$MCP_SERVERS" | grep -v "^$" | while IFS='|' read -r name description command; do
+    echo "$MCP_SERVERS" | grep -v "^$" | while IFS='|' read -r name description args; do
         # Skip empty lines
         [ -z "$name" ] && continue
 
@@ -298,15 +280,7 @@ if [ "$INSTALL_MCP" = "true" ]; then
         if ! claude mcp list 2>/dev/null | grep -q "^${name}:"; then
             info "Installing ${description}…"
 
-            # Get any special environment variables
-            env_args=$(set_server_env "$name")
-
-            # Build and execute the command
-            if [ -n "$env_args" ]; then
-                eval "claude mcp add --scope user ${name} ${env_args} -- ${command}"
-            else
-                claude mcp add --scope user ${name} -- ${command}
-            fi
+            eval "claude mcp add --scope user ${name} ${args}"
 
             if [ $? -eq 0 ]; then
                 success "${description} installed"
@@ -337,7 +311,7 @@ if [ "$INSTALL_HOOKS" = "true" ]; then
     else
         # Create minimal settings file if it doesn't exist
         if [ ! -f "$SETTINGS_FILE" ]; then
-            echo '{"model": "sonnet"}' > "$SETTINGS_FILE"
+            echo '{"model": "fable"}' > "$SETTINGS_FILE"
             success "Created initial settings.json"
         fi
 
