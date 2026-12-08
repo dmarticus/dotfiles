@@ -16,6 +16,9 @@ clipcopy() {
 }
 source "${${(%):-%x}:A:h}/oh-my-zsh-git.plugin.zsh"
 
+# Apply the GitHub SSH rewrite only to this push command.
+alias ggpush='git -c url.git@github.com:.insteadOf=https://github.com/ push origin "$(git_current_branch)"'
+
 if [[ -r /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh ]]; then
     source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 fi

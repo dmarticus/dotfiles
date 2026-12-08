@@ -89,6 +89,9 @@ Open OrbStack and Secretive once to finish setup. Enable just one manager for a 
 
 ### Optional Git integrations
 
+If you load `zsh/completion.zsh`, `ggpush` pushes the current branch to `origin`, rewriting standard GitHub HTTPS URLs to SSH for that command. Use an SSH key already registered with GitHub.
+
+
 ```sh
 # GitHub HTTPS credentials for your personal account
 brew install gh
