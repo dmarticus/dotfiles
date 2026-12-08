@@ -27,6 +27,8 @@ This will symlink the appropriate files in `~/.dotfiles` to your home directory.
 
 The installer uses Homebrew for Zed, Starship, zsh-autosuggestions, zsh-syntax-highlighting, and Atuin. It uses macOS zsh and Git. It links the existing Zed settings and keymap, Starship config, zsh startup files, and generic Git preferences and aliases. Zed uses the already-installed Berkeley Mono. Atuin handles **Ctrl-R** and the **Up arrow** browses native zsh history.
 
+The standard install also makes Zed the default for opening common source files, scripts, configs, Markdown, and plain text in Finder or with `open`. To apply just these associations, run `./macos/set-zed-defaults.swift`. It skips types that already open in Zed and reports ambiguous formats, including `.ts` on Macs that identify it as MPEG video. HTML uses your default web browser. For files Finder classifies as generic data, use the Zed CLI, for example `zed ./Dockerfile`. The `--config-only` install skips file associations.
+
 Use `./script/install --config-only` to link configs without invoking Homebrew. The installer reports existing files, directories, or other symlinks and leaves them in place. Review and merge those files by hand, or move each to a unique backup path and rerun the installer. Links point into this checkout, so keep it in a stable location. If a previous install already linked to the same checkout, edits to the source files take effect through those links. zsh uses `${ZDOTDIR:-$HOME}` and Starship and Zed use `${XDG_CONFIG_HOME:-$HOME/.config}`.
 
 Configure identity in the included machine-local file with your own values:

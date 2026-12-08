@@ -39,3 +39,7 @@ link_config "$root/zed/settings.json" "$config_home/zed/settings.json"
 link_config "$root/zed/keymap.json" "$config_home/zed/keymap.json"
 link_config "$root/git/gitconfig.aliases.symlink" "$HOME/.gitconfig.aliases"
 link_config "$root/git/gitconfig.symlink" "$HOME/.gitconfig"
+
+if [ "$packages" = yes ]; then
+    "$root/macos/set-zed-defaults.swift"
+fi

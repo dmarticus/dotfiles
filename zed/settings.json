@@ -1,4 +1,5 @@
 {
+  "icon_theme": "Zed (Default)",
   "edit_predictions": {
     "provider": "zed"
   },
@@ -45,7 +46,7 @@
     "font_fallbacks": ["Symbols Nerd Font Mono"],
   },
   "theme": {
-    "mode": "system",
+    "mode": "dark",
     "light": "One Light",
     "dark": "Gruvbox Dark Hard",
   },
