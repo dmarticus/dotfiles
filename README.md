@@ -89,7 +89,13 @@ Open OrbStack and Secretive once to finish setup. Enable just one manager for a 
 
 ### Optional Git integrations
 
-If you load `zsh/completion.zsh`, `ggpush` pushes the current branch to `origin`, rewriting standard GitHub HTTPS URLs to SSH for that command. Use an SSH key already registered with GitHub.
+If you load `zsh/completion.zsh`, `ggpush` selects the GitHub account by checkout location:
+
+- `~/.dotfiles` and repos under `~/github.com/dmarticus/` use `dmarticus` over HTTPS. Sign in once with `gh auth login --hostname github.com --git-protocol https --web` and choose the personal account.
+- The checkout at `~/github.com/overtime-ai/overtime` and any repos beneath it use the Overtime SSH key at `~/.ssh/id_ed25519`.
+- Other checkouts use their normal Git push configuration.
+
+Use `ggpush ACCOUNT_NAME` to override the folder rule for one push, or `git config --local ggpush.github-account ACCOUNT_NAME` to override it for a checkout. These rules apply to `ggpush`. The active `gh` login, saved Git remotes, and commit authorship use their own settings.
 
 
 ```sh
