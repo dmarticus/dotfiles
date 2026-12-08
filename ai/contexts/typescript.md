@@ -30,7 +30,7 @@ type Result<T> = { ok: boolean; value?: T; error?: Error };
 
 ### State Management: Kea vs React
 
-**If Kea is used in the repo (e.g., PostHog), always use Kea over React state:**
+**If Kea is used in the repo, always use Kea over React state:**
 
 - Don't use `useState` or `useEffect` to store local state - it's false convenience
 - Write your frontend data handling code first, and write it in a Kea `logic`

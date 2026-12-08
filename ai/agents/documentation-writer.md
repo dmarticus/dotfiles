@@ -261,6 +261,6 @@ When in doubt, study these:
 - **Astro**: Step-by-step guides, great getting started experience
 - **HTMX**: Single-page scanability and searchability
 - **ClickHouse**: Comprehensive reference docs
-- other PostHog documentation
+- related project documentation
 
 Remember: docs are where users fall in love with what you've built. Treating them with less care than your code is a disservice to everything you've shipped.

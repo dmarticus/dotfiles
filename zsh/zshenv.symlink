@@ -1,29 +1,3 @@
-# PATH entries needed by all shell contexts: interactive, non-interactive,
-# LaunchAgents, SSH, cron, etc. .zshenv is always sourced by zsh.
-
-# Homebrew — full setup for all shell contexts. .zprofile re-prepends the PATH
-# entries after /etc/zprofile's path_helper reorders them.
-if [ -d /opt/homebrew/bin ]; then
-  export HOMEBREW_PREFIX="/opt/homebrew"
-  export HOMEBREW_CELLAR="/opt/homebrew/Cellar"
-  export HOMEBREW_REPOSITORY="/opt/homebrew"
-  export PATH="/opt/homebrew/bin:/opt/homebrew/sbin:$PATH"
-  export MANPATH="/opt/homebrew/share/man:${MANPATH:-}"
-  export INFOPATH="/opt/homebrew/share/info:${INFOPATH:-}"
-fi
-
-# User-local binaries (Claude CLI, pipx, etc.)
-if [ -d "$HOME/.local/bin" ]; then
-  export PATH="$HOME/.local/bin:$PATH"
-fi
-
-# Secretive SSH agent — needed by ssh-keygen (git signing) and any tool that
-# doesn't read ~/.ssh/config's IdentityAgent setting.
-SECRETIVE_SOCK="$HOME/Library/Containers/com.maxgoedjen.Secretive.SecretAgent/Data/socket.ssh"
-if [ -S "$SECRETIVE_SOCK" ]; then
-  export SSH_AUTH_SOCK="$SECRETIVE_SOCK"
-fi
-unset SECRETIVE_SOCK
-
-# Vite+ bin (https://viteplus.dev)
-. "$HOME/.config/vite-plus/env"
+# Keep Homebrew available to non-interactive shells too.
+typeset -U path
+path=(/opt/homebrew/bin /opt/homebrew/sbin "${path[@]}")

@@ -54,7 +54,7 @@ When a plan is implemented/merged, move it to `plans/archive/` within the same r
 
 Write as the user in all public-facing content — never refer to yourself as an AI. Never include AI/LLM attribution, co-authorship notes, or LLM context sections in PRs, commits, or any public-facing content.
 
-**Always use `gh` CLI** for GitHub operations. Never use GitHub MCP server tools.
+Use `gh` CLI for GitHub operations when available.
 
 **Never post PR review comments without explicit user approval.** Use correct endpoints:
 
@@ -64,62 +64,12 @@ Write as the user in all public-facing content — never refer to yourself as an
 
 ## Project-Specific Workflow
 
-### posthog/posthog
-
-- Read README.md and `docs/FLOX_MULTI_INSTANCE_WORKFLOW.md`.
-- Prompt whether to create a new git worktree using the `phw` command.
-- On task completion, run: `mypy --version && mypy -p posthog | mypy-baseline filter || (echo "run 'pnpm run mypy-baseline-sync' to update the baseline" && exit 1)`
-
-### Other Repositories
-
 - Prompt to create a new branch and worktree for each task.
   - Branch off main/master, named `dmarticus/<slug>` or `dmarticus/<issue#>-<slug>`.
   - Place worktrees in `~/dev/worktrees/<repo-name>/<branch-name>`.
 - Never nest worktrees or place them within the main repo. Never use two worktrees on the same branch simultaneously.
 - When done: prompt to commit, then `git worktree remove <path>`.
 - Occasionally audit with `git worktree list` and `git worktree prune`.
-
-## PostHog: Production Architecture
-
-PostHog runs behind load balancers and proxies. Always consider this for IP addresses, rate limiting, authentication, and geolocation.
-
-- **AWS NLB** → **Contour/Envoy Ingress** → **Application Pods**
-- Contour: `num-trusted-hops: 1`; NLB: `preserve_client_ip.enabled=true`
-
-**Never use socket IP addresses** — they will be the load balancer's IP. Use `X-Forwarded-For` (primary), `X-Real-IP` (fallback), `Forwarded` (RFC 7239), socket IP (local dev only).
-
-Common pitfalls: socket IP for rate limiting collapses to one bucket; for auth it's a security bypass; for geolocation everything appears from one location. Don't roll custom IP detection — use `tower_governor::key_extractor::SmartIpKeyExtractor` in Rust, or the equivalent "smart" extractor in other languages.
-
-Infrastructure repos:
-
-- `~/dev/posthog/posthog-cloud-infra` — Terraform/AWS (NLB, VPC)
-- `~/dev/posthog/charts` — Helm/K8s. Key files:
-  - `argocd/contour/values/values.yaml` — `num-trusted-hops` config
-  - `argocd/contour-ingress/values/values.prod-*.yaml` — routing and header policies
-  - `docs/CONTOUR-GEOIP-README.md` — GeoIP and header handling
-
-### PostHog SDK Repositories
-
-#### Client-side
-
-| Repository | Local Path | GitHub URL |
-|------------|------------|------------|
-| posthog-js, posthog-rn | `~/dev/posthog/posthog-js` | <https://github.com/PostHog/posthog-js> |
-| posthog-ios | `~/dev/posthog/posthog-ios` | <https://github.com/PostHog/posthog-ios> |
-| posthog-android | `~/dev/posthog/posthog-android` | <https://github.com/PostHog/posthog-android> |
-| posthog-flutter | `~/dev/posthog/posthog-flutter` | <https://github.com/PostHog/posthog-flutter> |
-
-#### Server-side
-
-| Repository | Local Path | GitHub URL |
-|------------|------------|------------|
-| posthog-python | `~/dev/posthog/posthog-python` | <https://github.com/PostHog/posthog-python> |
-| posthog-node | `~/dev/posthog/posthog-js` | <https://github.com/PostHog/posthog-node> |
-| posthog-php | `~/dev/posthog/posthog-php` | <https://github.com/PostHog/posthog-php> |
-| posthog-ruby | `~/dev/posthog/posthog-ruby` | <https://github.com/PostHog/posthog-ruby> |
-| posthog-go | `~/dev/posthog/posthog-go` | <https://github.com/PostHog/posthog-go> |
-| posthog-dotnet | `~/dev/posthog/posthog-dotnet` | <https://github.com/PostHog/posthog-dotnet> |
-| posthog-elixir | `~/dev/posthog/posthog-elixir` | <https://github.com/PostHog/posthog-elixir> |
 
 ## Coding
 
@@ -138,7 +88,7 @@ Infrastructure repos:
 ### Bash Scripts
 
 - Use `echo` for logging, not custom logging methods.
-- For warnings/errors, copy helpers from <https://github.com/PostHog/template/tree/main/bin/helpers>.
+- Send warnings and errors to standard error.
 
 ### Markdown Files
 

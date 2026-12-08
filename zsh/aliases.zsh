@@ -30,4 +30,4 @@ alias disk-cleanup-docker-aggressive='~/.dotfiles/bin/disk-cleanup --module dock
 alias disk-cleanup-rust='~/.dotfiles/bin/disk-cleanup --module rust'
 alias disk-cleanup-rust-aggressive='~/.dotfiles/bin/disk-cleanup --module rust --aggressive'
 alias disk-cleanup-caches='~/.dotfiles/bin/disk-cleanup --module python'
-alias disk-monitor-log='tail -f ~/.dotfiles/.notes/disk-monitor.log'
+alias disk-monitor-log='tail -f ~/.notes/disk-monitor.log'

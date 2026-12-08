@@ -1,7 +1,12 @@
-# AI Settings
+# Optional Claude Code files
 
-This directory contains settings for my AI tools. Mostly Claude code settings.
+From the repository root:
 
-## Installation
+```sh
+brew install gh jq        # For GitHub and JSON helpers
+./ai/install.sh
+```
 
-Run `install.sh` to copy the CLAUDE.md files (and sub-agent files) to the correct location and install the MCP servers.
+The installer links instructions, agents, skills, language contexts, and a Git helper under `~/.claude`. It skips existing destinations and leaves hook, MCP, and permission settings alone. Authenticate `gh` against your chosen GitHub account before running the PR and CI skills.
+
+For on-demand language guidance, use `./ai/bin/lang-context path/to/file.py`. For a local settings report, use `./ai/validate-settings.sh`.

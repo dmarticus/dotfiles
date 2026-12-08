@@ -51,15 +51,8 @@ else
     exit 1
 fi
 
-# Use different notes location for PostHog repos
-org_lower=$(echo "$org" | tr '[:upper:]' '[:lower:]')
-if [[ "$org_lower" == "posthog" ]]; then
-    notes_base="$HOME/dev/dmarticus/notes/PostHog/repositories"
-    note_path="${notes_base}/${repo}/${slug}.md"
-else
-    notes_base="$HOME/dev/ai/notes"
-    note_path="${notes_base}/${org}/${repo}/${slug}.md"
-fi
+notes_base="$HOME/dev/ai/notes"
+note_path="${notes_base}/${org}/${repo}/${slug}.md"
 
 if [[ -f "$note_path" ]]; then
     echo -e "found\t${note_path}"

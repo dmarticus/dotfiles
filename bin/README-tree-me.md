@@ -8,7 +8,7 @@ Use git's built-in capabilities. This is a minimal script that adds convention (
 
 ## Installation
 
-The `tree-me` script is in your PATH via `~/.dotfiles/bin`.
+From this checkout, run `export PATH="$PWD/bin:$PATH"` to use the examples below.
 
 ### Setup Auto-CD and Tab Completion
 
@@ -100,7 +100,7 @@ Removes administrative files for worktrees that no longer exist.
 ├── dotfiles/
 │   ├── main/
 │   └── feature-1/
-└── posthog/
+└── example-app/
     ├── main/
     └── bug-fix/
 ```

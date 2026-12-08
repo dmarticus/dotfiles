@@ -39,45 +39,6 @@ case "${ext}" in
     .ts | .tsx)
         lang="typescript"
         ;;
-    .js | .jsx)
-        lang="javascript"
-        ;;
-    .go)
-        lang="go"
-        ;;
-    .rb)
-        lang="ruby"
-        ;;
-    .java)
-        lang="java"
-        ;;
-    .php)
-        lang="php"
-        ;;
-    .c | .h)
-        lang="c"
-        ;;
-    .cpp | .cc | .cxx | .hpp)
-        lang="cpp"
-        ;;
-    .cs)
-        lang="csharp"
-        ;;
-    .swift)
-        lang="swift"
-        ;;
-    .kt | .kts)
-        lang="kotlin"
-        ;;
-    .sh | .bash)
-        lang="bash"
-        ;;
-    .sql)
-        lang="sql"
-        ;;
-    .ex | .exs)
-        lang="elixir"
-        ;;
     *)
         # No context for this extension
         exit 0
@@ -97,7 +58,7 @@ fi
 # Find and output context file
 context_file="${CONTEXT_DIR}/${lang}.md"
 if [[ -f "${context_file}" ]]; then
-    echo "## ${lang^} Writing Guidelines"
+    echo "## $lang Writing Guidelines"
     echo ""
     cat "${context_file}"
     echo ""

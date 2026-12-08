@@ -39,7 +39,7 @@ Determine the base branch and gather context. The base is normally the repo's de
 
 ```bash
 head=$(git rev-parse --abbrev-ref HEAD)                                # current branch
-default_branch=$(bash "$HOME/.dotfiles/bin/lib/git-default-branch.sh") # default branch (bare name)
+default_branch=$(bash "$HOME/.claude/bin/git-default-branch.sh") # default branch (bare name)
 ```
 
 If the helper is not available or `default_branch` is empty, tell the user and **stop**.

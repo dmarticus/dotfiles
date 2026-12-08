@@ -1,10 +1,41 @@
-#!/usr/bin/env bash
-#
-# Run all dotfiles installers.
+#!/bin/bash
+set -eu
 
-set -e
+root=$(cd -- "$(dirname -- "$0")/.." && pwd -P)
+config_home=${XDG_CONFIG_HOME:-"$HOME/.config"}
+export PATH="/opt/homebrew/bin:/opt/homebrew/sbin:$PATH"
 
-cd "$(dirname $0)"/..
+case ${1:-} in
+    '') packages=yes ;;
+    --config-only) packages=no ;;
+    *) printf 'Usage: %s [--config-only]\n' "$0" >&2; exit 2 ;;
+esac
+if [ "$#" -gt 1 ]; then
+    printf 'Usage: %s [--config-only]\n' "$0" >&2
+    exit 2
+fi
 
-# find the installers and run them iteratively
-find . -name install.sh | while read installer ; do sh -c "${installer}" ; done
+if [ "$packages" = yes ]; then
+    if ! command -v brew >/dev/null 2>&1; then
+        printf 'Install Homebrew first (see README.md).\n' >&2
+        exit 1
+    fi
+    for formula in starship zsh-autosuggestions zsh-syntax-highlighting atuin; do
+        brew list --formula "$formula" >/dev/null 2>&1 || brew install --formula "$formula"
+    done
+    if ! brew list --cask zed >/dev/null 2>&1 &&
+        [ ! -d /Applications/Zed.app ] && [ ! -d "$HOME/Applications/Zed.app" ]; then
+        brew install --cask zed
+    fi
+fi
+
+source "$root/script/link-config.sh"
+zsh_dir=${ZDOTDIR:-"$HOME"}
+link_config "$root/zsh/zshenv.symlink" "$zsh_dir/.zshenv"
+link_config "$root/zsh/zprofile.symlink" "$zsh_dir/.zprofile"
+link_config "$root/zsh/zshrc.symlink" "$zsh_dir/.zshrc"
+link_config "$root/starship/starship.toml" "$config_home/starship.toml"
+link_config "$root/zed/settings.json" "$config_home/zed/settings.json"
+link_config "$root/zed/keymap.json" "$config_home/zed/keymap.json"
+link_config "$root/git/gitconfig.aliases.symlink" "$HOME/.gitconfig.aliases"
+link_config "$root/git/gitconfig.symlink" "$HOME/.gitconfig"

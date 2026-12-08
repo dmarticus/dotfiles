@@ -2,7 +2,6 @@
 name: ci-monitor
 description: Monitor CI checks after pushing, detect flaky vs legit failures, and auto-fix
 argument-hint: "[<pr-number>|<pr-url>|--no-fix|--timeout <min>]"
-allowed-tools: Bash(~/.claude/skills/ci-monitor/scripts/*:*, ~/.dotfiles/bin/detect-pr.sh:*, sleep:*, gh:*, git:*), Read(~/.claude/skills/ci-monitor/**), Write, Edit
 ---
 
 Monitor GitHub CI checks for the current PR, wait for completion, classify failures as flaky or legit, and guide fixes for legit failures.
@@ -45,12 +44,10 @@ Remove flags from the argument string, leaving just the PR identifier (number, U
 Run the detection script:
 
 ```bash
-~/.dotfiles/bin/detect-pr.sh --json ${PR_IDENTIFIER:+"$PR_IDENTIFIER"} 2>&1
+~/.claude/skills/ci-monitor/scripts/detect-pr.sh "${PR_IDENTIFIER:-}"
 ```
 
-Save the output as `PR_DATA`. If the `error` field is non-null, display the error and stop.
-
-Extract and save: `PR_NUMBER`, `ORG`, `REPO`, `HEAD_BRANCH`.
+Read the tab-separated fields as `ORG`, `REPO`, full repository name, and `PR_NUMBER`. If detection fails, report the error and stop.
 
 Tell the user: "Monitoring CI checks for PR #$PR_NUMBER ($ORG/$REPO)…"
 

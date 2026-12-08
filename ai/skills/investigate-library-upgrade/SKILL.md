@@ -21,7 +21,7 @@ point exit this skill and do the work as a normal task.
 ## Narration — one line per step
 
 ```text
-[upgrade] step 1 — current @posthog/rrweb pinned at 0.0.42
+[upgrade] step 1 — current example-library pinned at 0.0.42
 [upgrade] step 2 — fetching release notes for 0.0.43 .. 0.0.54
 [upgrade] step 3 — 28 import sites found across 14 files
 [upgrade] step 4 — classifying impact per site

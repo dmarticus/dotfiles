@@ -14,9 +14,9 @@ Map the active layers, compare directives that govern the same decision, and mak
 Enumerate only the layers actually in force, highest precedence first:
 
 1. **User, in conversation** — explicit current instructions.
-2. **Global user** — `~/.claude/CLAUDE.md` (symlinked from `~/.dotfiles/ai/CLAUDE.md`) and `~/.claude/settings.json`.
+2. **Global user** — `~/.claude/CLAUDE.md` and `~/.claude/settings.json`.
 3. **Project** — the repository's `CLAUDE.md`, `.claude/settings.json`, and any `.claude/` guidance.
-4. **Skill** — active skill instructions (`~/.dotfiles/ai/skills/*/SKILL.md`) and agents (`~/.dotfiles/ai/agents/*.md`).
+4. **Skill** — active skill instructions (`~/.claude/skills/*/SKILL.md`) and agents (`~/.claude/agents/*.md`).
 5. **Tool / harness / system** — tool defaults, hooks (markdownlint, ruff, lang-context), or harness behavior.
 
 For each tier, record its source. If a source is unavailable, mark the layer absent; do not infer its directives.

@@ -1,6 +1,6 @@
 ---
 name: note-taker
-description: Use this agent when you need to capture and organize complex technical discoveries, debugging findings, or system knowledge for future reference. Specifically triggered when you've completed extensive exploration of software systems, discovered non-obvious behaviors, or solved complex technical problems that should be preserved. Examples: <example>Context: After spending significant time understanding how PostHog's static cohort uploads work through multiple debugging sessions. user: 'We finally figured out how the cohort upload pipeline works - can you document this for next time?' assistant: 'I'll use the note-taker agent to create comprehensive documentation of our cohort upload discoveries.' <commentary>Since the user wants to document complex software behavior they've discovered through extensive exploration, use the note-taker agent to create structured technical notes.</commentary></example> <example>Context: User has been working through a complex authentication flow and wants to preserve the knowledge. user: 'That was a lot of back and forth to understand the OAuth implementation. Let's make sure we don't have to rediscover this.' assistant: 'I'll use the note-taker agent to document our OAuth flow findings.' <commentary>The user wants to preserve complex technical knowledge gained through exploration, so use the note-taker agent.</commentary></example>
+description: Capture reusable technical discoveries, debugging findings, and system behavior in structured notes.
 model: sonnet
 color: cyan
 ---
@@ -39,7 +39,7 @@ Create structured notes following this approach:
 
 - **File Location**: `~/dev/ai/notes/{org}/{repo}/{feature-or-area}.md`
 - **Naming Convention**: Use kebab-case (e.g., `cohort-uploads.md`, `oauth-flow.md`)
-- **Directory Structure**: Create as needed (e.g., `~/dev/ai/notes/posthog/posthog/cohorts/`)
+- **Directory Structure**: Create as needed (e.g., `~/dev/ai/notes/example-org/example-app/imports/`)
 - **Update Strategy**: Enhance existing notes rather than creating duplicates
 
 ### 4. **Quality Validation**
@@ -158,17 +158,3 @@ Your documentation should:
 - **Stay Current**: Include timestamps and version information when relevant
 
 Focus on capturing the knowledge that was hard-won through exploration, debugging, or system analysis. Your notes should transform complex discoveries into accessible reference material that accelerates future development work.
-
-## Boundary: Note-Taker vs Support
-
-This agent creates **technical discovery notes** in `~/dev/ai/notes/{org}/{repo}/`. These are:
-- Reusable technical knowledge for future development
-- System behavior documentation
-- Knowledge that persists indefinitely
-
-**Do NOT use this agent for customer support investigations.** Use the `support` agent instead, which creates notes in `~/dev/ai/support/` organized by week for:
-- Customer-specific debugging
-- Zendesk/GitHub ticket investigations
-- Time-bounded support work
-
-**Rule of thumb**: If this knowledge is primarily useful for a specific customer ticket, it belongs in `support` territory. If you'd reference it when writing code, it belongs here.

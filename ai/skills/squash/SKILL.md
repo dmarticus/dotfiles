@@ -37,7 +37,7 @@ If the output is empty, proceed.
 ### 2. Gather Context
 
 ```bash
-BASE_BRANCH=$(bash "$HOME/.dotfiles/bin/lib/git-default-branch.sh")
+BASE_BRANCH=$(bash "$HOME/.claude/bin/git-default-branch.sh")
 MERGE_BASE=$(git merge-base HEAD "origin/$BASE_BRANCH")
 git log "$MERGE_BASE"..HEAD --format="%H %ae %s"
 ```

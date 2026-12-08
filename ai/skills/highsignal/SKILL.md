@@ -207,7 +207,6 @@ it so, or drop the word.
 
 ## Where this plugs in locally
 
-Other skills that draft public-facing text (`closing-time` Slack wrap-ups, `sprint-planning`
-GitHub comments, PR descriptions) run the quick-edit pass — one reviewer, all four lenses —
+Other skills that draft public-facing text (status updates and planning docs) run the quick-edit pass — one reviewer, all four lenses —
 before showing the user a draft. When invoked that way, stay in rewrite mode and don't list
 the findings unless asked; just hand back the clean draft.

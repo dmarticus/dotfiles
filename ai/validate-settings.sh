@@ -1,9 +1,9 @@
 #!/bin/sh
 
-export ZSH=$HOME/.dotfiles
+root=$(cd -- "$(dirname -- "$0")" && pwd -P)
 
 # Source helper functions
-. $ZSH/ai/helpers/output.sh
+. "$root/helpers/output.sh"
 
 info "Validating Claude settings…"
 

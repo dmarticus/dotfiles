@@ -1,6 +1,4 @@
-# Local/private config goes in the include
 [include]
-        path = ~/.gitconfig.local
         path = ~/.gitconfig.aliases
 
 [color]
@@ -12,18 +10,8 @@
 [difftool]
         prompt = false
 
-[filter "lfs"]
-        clean = git-lfs clean -- %f
-        smudge = git-lfs smudge -- %f
-        process = git-lfs filter-process
-        required = true
-
 [merge]
     conflictStyle = "diff3"
-
-[merge "mergiraf"]
-    name = mergiraf
-    driver = mergiraf merge --git %O %A %B -s %S -x %X -y %Y -p %P -l %L
 
 [mergetool]
         keepBackup = false
@@ -52,18 +40,6 @@
 	editor = vim
 [init]
 	defaultBranch = main
-[gpg]
-	format = ssh
-[gpg "ssh"]
-	program = /usr/bin/ssh-keygen
-	allowedSignersFile = ~/.dotfiles/git/allowed_signers
-[credential "https://github.com"]
-	helper = 
-	helper = !/opt/homebrew/bin/gh auth git-credential
-[credential "https://gist.github.com"]
-	helper = 
-	helper = !/opt/homebrew/bin/gh auth git-credential
-[user]
-	email = dylan@posthog.com
-[maintenance]
-	repo = /Users/dylan/github.com/PostHog/posthog
+
+[include]
+	path = ~/.gitconfig.local

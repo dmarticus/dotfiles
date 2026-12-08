@@ -42,8 +42,7 @@ Available modules:
     python      - pip, UV, pytest, puppeteer caches
     rust        - Rust target directories and cargo cache
     xcode       - Xcode simulators, derived data, old versions
-    flox        - Flox logs across all projects
-    timemachine - Time Machine local snapshots
+The full run also removes Time Machine local snapshots.
 EOF
 }
 
@@ -143,19 +142,6 @@ else
     run_module "python"
     run_module "xcode"
     run_module "rust"
-
-    # Flox logs cleanup (not in a module yet - inline for now)
-    log_message "Running Flox logs cleanup..."
-    if [ -d "$HOME/dev/posthog/posthog/.flox/log" ]; then
-        run_cleanup "Flox logs cleanup" "rm -rf ~/dev/posthog/posthog/.flox/log/*"
-    fi
-
-    # General flox logs cleanup in all projects
-    find "$HOME/dev" -name ".flox" -type d 2>/dev/null | while read -r flox_dir; do
-        if [ -d "$flox_dir/log" ] && [ "$(find "$flox_dir/log" -type f | wc -l)" -gt 0 ]; then
-            run_cleanup "Flox logs cleanup in $(dirname "$flox_dir")" "rm -rf '$flox_dir/log'/*"
-        fi
-    done
 
     # Time Machine local snapshots cleanup
     log_message "Running Time Machine cleanup..."

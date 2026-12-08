@@ -14,8 +14,8 @@ Options:
   --dry-run   Show what actions would be taken, but do nothing.
 
 Example:
-  $0 ~/dev/posthog/posthog
-  $0 --dry-run ~/dev/posthog/posthog
+  $0 ~/dev/example-repo
+  $0 --dry-run ~/dev/example-repo
 EOF
 }
 

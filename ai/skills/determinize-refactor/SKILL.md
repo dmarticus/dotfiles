@@ -12,7 +12,7 @@ Analyze a prompt-heavy skill and produce a migration plan that improves reliabil
 reduces token cost by moving the **deterministic** parts of the prose into scripts or
 structured contracts, leaving only genuine judgment in the prompt.
 
-The target style already exists in this collection: `ci-monitor`, `sprint-planning`, and
+The target style already exists in this collection: `ci-monitor` and
 `resolve-conflicts` keep deterministic steps in `scripts/` and reserve the SKILL.md for
 judgment. Prose-heavy skills should converge toward that shape when it pays.
 

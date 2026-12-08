@@ -12,18 +12,23 @@
 
 set -euo pipefail
 
-DOTFILES_DIR="${DOTFILES_DIR:-$HOME/.dotfiles}"
-source "${DOTFILES_DIR}/bin/lib/github.sh"
+parse_pr_url() {
+  local pattern='^https://github\.com/([A-Za-z0-9-]+)/([A-Za-z0-9_.-]+)/pull/([0-9]+)/?$'
+  [[ "$1" =~ $pattern ]] || return 1
+  OWNER=${BASH_REMATCH[1]}
+  REPO_NAME=${BASH_REMATCH[2]}
+  REPO="$OWNER/$REPO_NAME"
+  PR_NUMBER=${BASH_REMATCH[3]}
+}
 
 input="${1:-}"
 
 if [[ -z "$input" ]]; then
   # No argument: detect from current branch
-  pr_json=$(gh pr view --json number,url -q '{number: .number, url: .url}' 2>/dev/null) || {
+  pr_url=$(gh pr view --json url --jq .url 2>/dev/null) || {
     echo "Error: no PR associated with the current branch. Provide a PR URL or number." >&2
     exit 1
   }
-  pr_url=$(echo "$pr_json" | jq -r '.url')
   if ! parse_pr_url "$pr_url"; then
     echo "Error: could not parse PR URL from current branch: ${pr_url}" >&2
     exit 1
